@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiper Slider with Thumbnails</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .slider-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .main-slider {
+            width: 100%;
+            height: 500px;
+            margin: 20px 0;
+        }
+
+        .main-slider .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 8px;
+        }
+
+        .main-slider .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .thumbnail-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .thumbnail-slider {
+            width: 200px;
+            height: 150px;
+        }
+
+        .thumbnail-slider .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .thumbnail-slider .swiper-slide:hover {
+            border-color: #007bff;
+            transform: scale(1.05);
+        }
+
+        .thumbnail-slider .swiper-slide.swiper-slide-thumb-active {
+            border-color: #007bff;
+            border-width: 3px;
+        }
+
+        .thumbnail-slider .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .nav-button {
+            width: 50px;
+            height: 50px;
+            background: #000;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background: #333;
+            transform: scale(1.1);
+        }
+
+        .nav-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .nav-prev::before {
+            content: '←';
+        }
+
+        .nav-next::before {
+            content: '→';
+        }
+
+        .slide-counter {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .thumbnail-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .thumbnail-slider {
+                width: 150px;
+                height: 100px;
+            }
+            
+            .main-slider {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <h1 style="text-align: center; margin-bottom: 30px;">Image Gallery Slider</h1>
+        
+        <!-- Main Slider -->
+        <div class="swiper main-slider" id="mainSlider">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="https://picsum.photos/800/500?random=1" alt="Image 1">
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://picsum.photos/800/500?random=2" alt="Image 2">
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://picsum.photos/800/500?random=3" alt="Image 3">
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://picsum.photos/800/500?random=4" alt="Image 4">
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://picsum.photos/800/500?random=5" alt="Image 5">
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://picsum.photos/800/500?random=6" alt="Image 6">
+                </div>
+            </div>
+        </div>
+
+        <!-- Thumbnail Navigation -->
+        <div class="thumbnail-container">
+            <!-- Previous Thumbnail -->
+            <div class="swiper thumbnail-slider" id="prevThumb">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="https://picsum.photos/200/150?random=1" alt="Previous">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button class="nav-button nav-prev" id="prevBtn"></button>
+            <button class="nav-button nav-next" id="nextBtn"></button>
+
+            <!-- Next Thumbnail -->
+            <div class="swiper thumbnail-slider" id="nextThumb">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="https://picsum.photos/200/150?random=2" alt="Next">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">6</span>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+    <script>
+        // Image data
+        const images = [
+            { main: 'https://picsum.photos/800/500?random=1', thumb: 'https://picsum.photos/200/150?random=1' },
+            { main: 'https://picsum.photos/800/500?random=2', thumb: 'https://picsum.photos/200/150?random=2' },
+            { main: 'https://picsum.photos/800/500?random=3', thumb: 'https://picsum.photos/200/150?random=3' },
+            { main: 'https://picsum.photos/800/500?random=4', thumb: 'https://picsum.photos/200/150?random=4' },
+            { main: 'https://picsum.photos/800/500?random=5', thumb: 'https://picsum.photos/200/150?random=5' },
+            { main: 'https://picsum.photos/800/500?random=6', thumb: 'https://picsum.photos/200/150?random=6' }
+        ];
+
+        // Initialize main slider
+        const mainSlider = new Swiper('#mainSlider', {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            loop: true,
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            },
+            on: {
+                slideChange: function() {
+                    updateThumbnails();
+                    updateCounter();
+                    updateNavigationButtons();
+                }
+            }
+        });
+
+        // Get DOM elements
+        const prevThumb = document.getElementById('prevThumb');
+        const nextThumb = document.getElementById('nextThumb');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const currentSlideEl = document.getElementById('currentSlide');
+        const totalSlidesEl = document.getElementById('totalSlides');
+
+        // Set total slides
+        totalSlidesEl.textContent = images.length;
+
+        // Update thumbnails based on current slide
+        function updateThumbnails() {
+            const currentIndex = mainSlider.realIndex;
+            const prevIndex = currentIndex === 0 ? images.length - 1 : currentIndex - 1;
+            const nextIndex = currentIndex === images.length - 1 ? 0 : currentIndex + 1;
+
+            // Update previous thumbnail
+            const prevImg = prevThumb.querySelector('img');
+            prevImg.src = images[prevIndex].thumb;
+            prevImg.alt = `Image ${prevIndex + 1}`;
+
+            // Update next thumbnail
+            const nextImg = nextThumb.querySelector('img');
+            nextImg.src = images[nextIndex].thumb;
+            nextImg.alt = `Image ${nextIndex + 1}`;
+        }
+
+        // Update slide counter
+        function updateCounter() {
+            currentSlideEl.textContent = mainSlider.realIndex + 1;
+        }
+
+        // Update navigation button states
+        function updateNavigationButtons() {
+            // Enable all buttons (since we're using loop mode)
+            prevBtn.disabled = false;
+            nextBtn.disabled = false;
+        }
+
+        // Navigation button events
+        prevBtn.addEventListener('click', () => {
+            mainSlider.slidePrev();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            mainSlider.slideNext();
+        });
+
+        // Thumbnail click events
+        prevThumb.addEventListener('click', () => {
+            mainSlider.slidePrev();
+        });
+
+        nextThumb.addEventListener('click', () => {
+            mainSlider.slideNext();
+        });
+
+        // Initialize thumbnails and counter
+        updateThumbnails();
+        updateCounter();
+        updateNavigationButtons();
+
+        // Add hover effects to thumbnails
+        const thumbnailSlides = document.querySelectorAll('.thumbnail-slider .swiper-slide');
+        thumbnailSlides.forEach(slide => {
+            slide.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            slide.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
